@@ -81,13 +81,16 @@ When working near these areas, explain what you plan to do and wait for a go-ahe
 
 ## Commands
 
-> Fill these in once the project has been scaffolded.
+> The service and eval commands are filled in as those pieces are built.
 
 ```
-# Backend
-cd backend && <install command>
+# Backend (run from backend/, managed with uv)
+uv sync                      # install dependencies
 <run service>
-<run unit tests>
+uv run pytest                # unit tests
+uv run ruff check .          # lint
+uv run ruff format .         # format (CI runs it with --check)
+uv run mypy                  # type check (strict)
 
 # Eval
 <run eval suite>   # writes results to eval/results/
