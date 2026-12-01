@@ -65,7 +65,7 @@ flowchart LR
 
 | Milestone | Target | Status |
 |---|---|---|
-| 1. Room model: JSON room model from scene data, first placement | Dec 13, 2026 | Not started |
+| 1. Room model: JSON room model from scene data, first placement | Dec 13, 2026 | In Progress |
 | 2. Agent loop: agent, tools, catalog search, constraints, 2D top-down view | Dec 27, 2026 | Not started |
 | 3. End to end: voice request on the headset to anchored items | Jan 3, 2027 | Not started |
 | 4. Quality: eval suite, tracing, fallbacks, prompt improvements | Jan 10, 2027 | Not started |
