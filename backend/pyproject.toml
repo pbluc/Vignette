@@ -16,3 +16,20 @@ dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.6",
 ]
+
+[tool.ruff]
+line-length = 100
+target-version = "py315"
+
+[tool.ruff.lint]
+# Errors, pyflakes, import order, modern syntax, likely bugs, simplifications.
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+strict = true
+files = ["agent", "tools", "constraints", "catalog", "observability", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# The packages sit at the backend/ root (flat layout), so put it on sys.path.
+pythonpath = ["."]
