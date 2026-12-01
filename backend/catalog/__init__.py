@@ -1,0 +1,1 @@
+"""Vignette backend: catalog package."""

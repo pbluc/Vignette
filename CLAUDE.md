@@ -81,13 +81,16 @@ When working near these areas, explain what you plan to do and wait for a go-ahe
 
 ## Commands
 
-> Fill these in once the project has been scaffolded.
+> The service and eval commands are filled in as those pieces are built.
 
 ```
-# Backend
-cd backend && <install command>
+# Backend (run from backend/, managed with uv)
+uv sync --locked             # install dependencies (installs exactly what's in uv.lock; fails if it's out of date)
 <run service>
-<run unit tests>
+uv run pytest                # unit tests
+uv run ruff check .          # lint
+uv run ruff format .         # format (CI runs it with --check)
+uv run mypy                  # type check (strict)
 
 # Eval
 <run eval suite>   # writes results to eval/results/
@@ -109,6 +112,9 @@ Log every agent step as structured data: prompt version, model, tool calls with 
 - Python: type hints everywhere, small pure functions in `constraints/`, and Pydantic (or dataclasses) for the room model and tool I/O.
 - C# (Unity): keep perception and serialization apart from rendering and interaction.
 - Write comments that explain *why*, especially for spatial math and constraint rules.
+- Manage dependencies only with `uv add <package>` / `uv remove <package>`
+  (add `--dev` for dev tools). Never edit dependency lists in pyproject.toml
+  by hand or use pip. Commit pyproject.toml and uv.lock together.
 
 ## Commits and the "How I built this" record
 
