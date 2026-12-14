@@ -1,0 +1,88 @@
+{
+    "schema_version": "1.0",
+    "room_id": "sample_small_room_01",
+    "units": "meters",
+    "bounds": {
+        "floor_outline": [
+            { "x": 0, "z": 0 }, { "x": 5, "z": 0 }, { "x": 5, "z": 4 }, { "x": 0, "z": 4 }
+        ],
+        "ceiling_height": 2.6
+    },
+    "surfaces": [
+        {
+            "id": "floor",
+            "label": "floor",
+            "orientation": "horizontal",
+            "center": { "x": 2.5, "y": 0, "z": 2 },
+            "size": { "width": 5, "height": 4 },
+            "yaw": 0
+        },
+        {
+            "id": "wall_south",
+            "label": "wall",
+            "orientation": "vertical",
+            "center": { "x": 2.5, "y": 1.3, "z": 0 },
+            "size": { "width": 5, "height": 2.6 },
+            "yaw": 0
+        },
+        { 
+            "id": "wall_north", 
+            "label": "wall", 
+            "orientation": "vertical",
+            "center": { "x": 2.5, "y": 1.3, "z": 4 }, 
+            "size": { "width": 5, "height": 2.6 }, 
+            "yaw": 180 
+        },
+        { 
+            "id": "wall_east", 
+            "label": "wall", 
+            "orientation": "vertical",
+            "center": { "x": 5, "y": 1.3, "z": 2 }, 
+            "size": { "width": 4, "height": 2.6 }, 
+            "yaw": 270 
+        },
+        { 
+            "id": "wall_west", 
+            "label": "wall", 
+            "orientation": "vertical",
+            "center": { "x": 0, "y": 1.3, "z": 2 }, 
+            "size": { "width": 4, "height": 2.6 }, 
+            "yaw": 90 
+        },
+        {
+            "id": "door_01",
+            "label": "door",
+            "orientation": "vertical",
+            "parent_id": "wall_south",
+            "center": { "x": 1, "y": 1, "z": 0 },
+            "size": { "width": 0.9, "height": 2 },
+            "yaw": 0
+        },
+        {
+            "id": "table_01_top",
+            "label": "table",
+            "orientation": "horizontal",
+            "parent_id": "table_01",
+            "center": { "x": 3, "y": 0.75, "z": 2.5 },
+            "size": { "width": 1.2, "height": 0.7 },
+            "yaw": 0
+        }
+    ],
+    "furniture": [
+        {
+            "id": "table_01",
+            "label": "table",
+            "center": { "x": 3, "y": 0.375, "z": 2.5 },
+            "size": { "width": 1.2, "height": 0.75, "depth": 0.7 },
+            "yaw": 0
+        }
+    ],
+    "walkways": [
+        {
+            "id": "walkway_door_01",
+            "outline": [
+                { "x": 0.55, "z": 0 }, { "x": 1.45, "z": 0 }, { "x": 1.45, "z": 1.2 }, { "x": 0.55, "z": 1.2 }
+            ]
+        }
+    ]
+}
