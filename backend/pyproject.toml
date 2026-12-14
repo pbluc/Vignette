@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "Vignette agent service: tool-calling loop, constraint validation and catalog search."
 readme = "README.md"
 requires-python = ">=3.15"
-dependencies = []
+dependencies = [
+    "pydantic>=2.14.4",
+]
 
 [tool.uv]
 # An application, not a library: run from backend/ rather than installing it.
@@ -27,7 +29,7 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 
 [tool.mypy]
 strict = true
-files = ["agent", "tools", "constraints", "catalog", "observability", "tests"]
+files = ["agent", "tools", "constraints", "catalog", "observability", "tests", "room_model"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
