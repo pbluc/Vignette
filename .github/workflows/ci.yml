@@ -24,3 +24,5 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run mypy
       - run: uv run pytest
+      # Fails if models.py changed without regenerating eval/rooms/room_model.schema.json.
+      - run: uv run python -m room_model.export_schema --check
