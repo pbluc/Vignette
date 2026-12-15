@@ -59,13 +59,13 @@
       "type": "object"
     },
     "Label": {
-      "description": "What a surface or furniture item is.\n\nBased on Meta's scene semantic labels so the Unity export is a direct mapping\n(Meta's name in parentheses where it differs). Values are lowercase strings, so\nthey read naturally in JSON and Label.TABLE == \"table\" is True.",
+      "description": "What a surface or furniture item is.\n\nValues are Meta's scene semantic label names in lowercase (DOOR_FRAME becomes\n\"door_frame\"), so the Unity export only needs to lowercase Meta's label. Values are\nplain strings, so they read naturally in JSON and Label.TABLE == \"table\" is True.",
       "enum": [
         "floor",
         "ceiling",
-        "wall",
-        "door",
-        "window",
+        "wall_face",
+        "door_frame",
+        "window_frame",
         "table",
         "couch",
         "bed",
