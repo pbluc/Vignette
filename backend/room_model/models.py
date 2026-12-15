@@ -81,17 +81,17 @@ Orientation = Literal["horizontal_up", "horizontal_down", "vertical"]
 class Label(StrEnum):
     """What a surface or furniture item is.
 
-    Based on Meta's scene semantic labels so the Unity export is a direct mapping
-    (Meta's name in parentheses where it differs). Values are lowercase strings, so
-    they read naturally in JSON and Label.TABLE == "table" is True.
+    Values are Meta's scene semantic label names in lowercase (DOOR_FRAME becomes
+    "door_frame"), so the Unity export only needs to lowercase Meta's label. Values are
+    plain strings, so they read naturally in JSON and Label.TABLE == "table" is True.
     """
 
     # Room structure
     FLOOR = "floor"
     CEILING = "ceiling"
-    WALL = "wall"  # (WALL_FACE)
-    DOOR = "door"  # (DOOR_FRAME)
-    WINDOW = "window"  # (WINDOW_FRAME)
+    WALL_FACE = "wall_face"
+    DOOR_FRAME = "door_frame"
+    WINDOW_FRAME = "window_frame"
 
     # Furniture and objects
     TABLE = "table"
