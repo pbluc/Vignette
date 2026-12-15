@@ -1,0 +1,311 @@
+{
+  "$defs": {
+    "Bounds": {
+      "additionalProperties": false,
+      "description": "The room's footprint and height.",
+      "properties": {
+        "ceiling_height": {
+          "exclusiveMinimum": 0,
+          "title": "Ceiling Height",
+          "type": "number"
+        },
+        "floor_outline": {
+          "items": {
+            "$ref": "#/$defs/Point2"
+          },
+          "minItems": 3,
+          "title": "Floor Outline",
+          "type": "array"
+        }
+      },
+      "required": [
+        "floor_outline",
+        "ceiling_height"
+      ],
+      "title": "Bounds",
+      "type": "object"
+    },
+    "Furniture": {
+      "additionalProperties": false,
+      "description": "An existing item in the room, as a solid bounding box.",
+      "properties": {
+        "center": {
+          "$ref": "#/$defs/Vector3"
+        },
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "$ref": "#/$defs/Label"
+        },
+        "size": {
+          "$ref": "#/$defs/Size3"
+        },
+        "yaw": {
+          "default": 0.0,
+          "title": "Yaw",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "center",
+        "size"
+      ],
+      "title": "Furniture",
+      "type": "object"
+    },
+    "Label": {
+      "description": "What a surface or furniture item is.\n\nBased on Meta's scene semantic labels so the Unity export is a direct mapping\n(Meta's name in parentheses where it differs). Values are lowercase strings, so\nthey read naturally in JSON and Label.TABLE == \"table\" is True.",
+      "enum": [
+        "floor",
+        "ceiling",
+        "wall",
+        "door",
+        "window",
+        "table",
+        "couch",
+        "bed",
+        "storage",
+        "screen",
+        "lamp",
+        "plant",
+        "wall_art",
+        "other"
+      ],
+      "title": "Label",
+      "type": "string"
+    },
+    "Point2": {
+      "additionalProperties": false,
+      "description": "A point on the floor plane, in the top-down (x, z) view.",
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "z": {
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "z"
+      ],
+      "title": "Point2",
+      "type": "object"
+    },
+    "Size2": {
+      "additionalProperties": false,
+      "description": "Extent of a flat surface in its own frame (see \"Surface size\" above).",
+      "properties": {
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "number"
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "title": "Size2",
+      "type": "object"
+    },
+    "Size3": {
+      "additionalProperties": false,
+      "description": "Extent of a bounding box along X, Y, and Z, before yaw is applied.",
+      "properties": {
+        "depth": {
+          "exclusiveMinimum": 0,
+          "title": "Depth",
+          "type": "number"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "title": "Height",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "title": "Width",
+          "type": "number"
+        }
+      },
+      "required": [
+        "width",
+        "height",
+        "depth"
+      ],
+      "title": "Size3",
+      "type": "object"
+    },
+    "Surface": {
+      "additionalProperties": false,
+      "description": "A flat, labeled surface: floor, wall, door, window, tabletop, and so on.",
+      "properties": {
+        "center": {
+          "$ref": "#/$defs/Vector3"
+        },
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "$ref": "#/$defs/Label"
+        },
+        "orientation": {
+          "enum": [
+            "horizontal_up",
+            "horizontal_down",
+            "vertical"
+          ],
+          "title": "Orientation",
+          "type": "string"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        },
+        "size": {
+          "$ref": "#/$defs/Size2"
+        },
+        "yaw": {
+          "default": 0.0,
+          "title": "Yaw",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "orientation",
+        "center",
+        "size"
+      ],
+      "title": "Surface",
+      "type": "object"
+    },
+    "Vector3": {
+      "additionalProperties": false,
+      "description": "A point in 3D room space.",
+      "properties": {
+        "x": {
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "title": "Y",
+          "type": "number"
+        },
+        "z": {
+          "title": "Z",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "z"
+      ],
+      "title": "Vector3",
+      "type": "object"
+    },
+    "Walkway": {
+      "additionalProperties": false,
+      "description": "An area of the floor that must stay clear so people can move through the room.",
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "outline": {
+          "items": {
+            "$ref": "#/$defs/Point2"
+          },
+          "minItems": 3,
+          "title": "Outline",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "outline"
+      ],
+      "title": "Walkway",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A whole room, as exported by the Unity client or written by hand.",
+  "properties": {
+    "bounds": {
+      "$ref": "#/$defs/Bounds"
+    },
+    "furniture": {
+      "items": {
+        "$ref": "#/$defs/Furniture"
+      },
+      "title": "Furniture",
+      "type": "array"
+    },
+    "room_id": {
+      "minLength": 1,
+      "title": "Room Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "surfaces": {
+      "items": {
+        "$ref": "#/$defs/Surface"
+      },
+      "title": "Surfaces",
+      "type": "array"
+    },
+    "units": {
+      "const": "meters",
+      "title": "Units",
+      "type": "string"
+    },
+    "walkways": {
+      "items": {
+        "$ref": "#/$defs/Walkway"
+      },
+      "title": "Walkways",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "room_id",
+    "units",
+    "bounds",
+    "surfaces"
+  ],
+  "title": "RoomModel",
+  "type": "object"
+}
