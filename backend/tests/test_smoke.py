@@ -4,7 +4,7 @@ import importlib
 
 import pytest
 
-PACKAGES = ["agent", "tools", "constraints", "catalog", "observability"]
+PACKAGES = ["agent", "tools", "constraints", "catalog", "observability", "room_model"]
 
 
 @pytest.mark.parametrize("name", PACKAGES)
