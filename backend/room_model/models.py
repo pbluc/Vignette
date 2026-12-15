@@ -13,7 +13,8 @@ Coordinate conventions (these match Unity, so the export needs no conversion):
 - Positions: every `center` is the center of the object, not a corner. A 0.75 m
   tall table standing on the floor has center y = 0.375.
 - Rotation: only yaw, in degrees around the +Y axis. Positive yaw turns clockwise
-  when viewed from above (Unity's convention). Yaw 0 means facing +Z.
+  when viewed from above (Unity's convention). Yaw 0 means facing +Z. Yaw is
+  normalized to [0, 360) on load, so -90 and 270 are stored the same way.
 - Top-down view: 2D points are (x, z), drawn with X to the right and Z pointing up
   the page, like Unity's top view.
 
@@ -25,6 +26,9 @@ Shapes and sizes:
   (wall, door, window), width is horizontal and height is vertical. For a
   horizontal surface (floor, tabletop), width runs along its local X and height
   along its local Z, before yaw is applied.
+- Surface orientation: "horizontal_up" surfaces (floor, tabletops) can hold
+  items, "horizontal_down" surfaces (ceilings) can have items hung from them, and
+  "vertical" surfaces (walls, doors, windows) can have items hung on them.
 - Surface facing: surfaces face into the room. A wall at the room's south edge
   faces +Z, so its yaw is 0; a wall at the north edge has yaw 180.
 - Furniture size: width (X), height (Y), and depth (Z) of its bounding box,
@@ -47,6 +51,196 @@ Versioning:
   (see CLAUDE.md).
 """
 
-# extra="forbid" rejects unknown keys; typos like "ceiling_hieght" fails validation
-# instead of being silently ignored
-# model_config = ConfigDict(frozen=True, extra="forbid") 
+from enum import StrEnum
+from typing import Annotated, Literal, Self
+
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, model_validator
+
+SCHEMA_VERSION = "1.0"
+
+# Allowed slack, in meters, for things that sit slightly below the floor in scan data.
+FLOOR_TOLERANCE = 0.02
+
+
+def _normalize_yaw(value: float) -> float:
+    return value % 360.0
+
+
+# Angle in degrees around +Y, normalized to [0, 360).
+Yaw = Annotated[float, AfterValidator(_normalize_yaw)]
+
+# A strictly positive length in meters.
+Length = Annotated[float, Field(gt=0)]
+
+# A non-empty identifier, unique across the whole room.
+Id = Annotated[str, Field(min_length=1)]
+
+Orientation = Literal["horizontal_up", "horizontal_down", "vertical"]
+
+
+class Label(StrEnum):
+    """What a surface or furniture item is.
+
+    Based on Meta's scene semantic labels so the Unity export is a direct mapping
+    (Meta's name in parentheses where it differs). Values are lowercase strings, so
+    they read naturally in JSON and Label.TABLE == "table" is True.
+    """
+
+    # Room structure
+    FLOOR = "floor"
+    CEILING = "ceiling"
+    WALL = "wall"  # (WALL_FACE)
+    DOOR = "door"  # (DOOR_FRAME)
+    WINDOW = "window"  # (WINDOW_FRAME)
+
+    # Furniture and objects
+    TABLE = "table"
+    COUCH = "couch"
+    BED = "bed"
+    STORAGE = "storage"
+    SCREEN = "screen"
+    LAMP = "lamp"
+    PLANT = "plant"
+    WALL_ART = "wall_art"
+
+    # Anything the scan couldn't classify
+    OTHER = "other"
+
+
+class _Model(BaseModel):
+    # frozen=True makes models immutable once loaded. extra="forbid" rejects unknown
+    # keys, so a typo like "ceiling_hieght" fails validation instead of being ignored.
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+
+class Point2(_Model):
+    """A point on the floor plane, in the top-down (x, z) view."""
+
+    x: float
+    z: float
+
+
+class Vector3(_Model):
+    """A point in 3D room space."""
+
+    x: float
+    y: float
+    z: float
+
+
+class Size2(_Model):
+    """Extent of a flat surface in its own frame (see "Surface size" above)."""
+
+    width: Length
+    height: Length
+
+
+class Size3(_Model):
+    """Extent of a bounding box along X, Y, and Z, before yaw is applied."""
+
+    width: Length
+    height: Length
+    depth: Length
+
+
+def _signed_area(points: list[Point2]) -> float:
+    """Shoelace formula on (x, z). Positive means counterclockwise in the top-down view."""
+    total = 0.0
+    for a, b in zip(points, points[1:] + points[:1], strict=True):
+        total += a.x * b.z - b.x * a.z
+    return total / 2.0
+
+
+class Bounds(_Model):
+    """The room's footprint and height."""
+
+    floor_outline: list[Point2] = Field(min_length=3)
+    ceiling_height: Length
+
+    @model_validator(mode="after")
+    def _check_outline(self) -> Self:
+        area = _signed_area(self.floor_outline)
+        if area == 0:
+            raise ValueError("floor_outline has zero area")
+        if area < 0:
+            raise ValueError("floor_outline must be counterclockwise in the top-down view")
+        return self
+
+
+class Surface(_Model):
+    """A flat, labeled surface: floor, wall, door, window, tabletop, and so on."""
+
+    id: Id
+    label: Label
+    orientation: Orientation
+    center: Vector3
+    size: Size2
+    yaw: Yaw = 0.0
+    parent_id: Id | None = None
+
+
+class Furniture(_Model):
+    """An existing item in the room, as a solid bounding box."""
+
+    id: Id
+    label: Label
+    center: Vector3
+    size: Size3
+    yaw: Yaw = 0.0
+
+    @model_validator(mode="after")
+    def _check_on_or_above_floor(self) -> Self:
+        bottom = self.center.y - self.size.height / 2
+        if bottom < -FLOOR_TOLERANCE:
+            raise ValueError(f"furniture {self.id!r} extends below the floor (bottom y={bottom})")
+        return self
+
+
+class Walkway(_Model):
+    """An area of the floor that must stay clear so people can move through the room."""
+
+    id: Id
+    outline: list[Point2] = Field(min_length=3)
+
+
+class RoomModel(_Model):
+    """A whole room, as exported by the Unity client or written by hand."""
+
+    schema_version: Literal["1.0"]
+    room_id: Id
+    units: Literal["meters"]
+    bounds: Bounds
+    surfaces: list[Surface]
+    furniture: list[Furniture] = Field(default_factory=list)
+    walkways: list[Walkway] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _check_ids(self) -> Self:
+        ids = (
+            [surface.id for surface in self.surfaces]
+            + [item.id for item in self.furniture]
+            + [walkway.id for walkway in self.walkways]
+        )
+        duplicates = sorted({i for i in ids if ids.count(i) > 1})
+        if duplicates:
+            raise ValueError(f"duplicate ids: {', '.join(duplicates)}")
+
+        known = set(ids)
+        for surface in self.surfaces:
+            if surface.parent_id is not None and surface.parent_id not in known:
+                raise ValueError(
+                    f"surface {surface.id!r} has unknown parent_id {surface.parent_id!r}"
+                )
+        return self
+
+    @model_validator(mode="after")
+    def _check_has_floor(self) -> Self:
+        # A room with no floor has nowhere to place anything, so an empty or floorless
+        # surfaces list is almost certainly a broken export or a hand-written mistake.
+        has_floor = any(
+            surface.label == Label.FLOOR and surface.orientation == "horizontal_up"
+            for surface in self.surfaces
+        )
+        if not has_floor:
+            raise ValueError("room needs at least one floor surface (horizontal_up)")
+        return self

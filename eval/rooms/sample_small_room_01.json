@@ -12,7 +12,7 @@
         {
             "id": "floor",
             "label": "floor",
-            "orientation": "horizontal",
+            "orientation": "horizontal_up",
             "center": { "x": 2.5, "y": 0, "z": 2 },
             "size": { "width": 5, "height": 4 },
             "yaw": 0
@@ -61,7 +61,7 @@
         {
             "id": "table_01_top",
             "label": "table",
-            "orientation": "horizontal",
+            "orientation": "horizontal_up",
             "parent_id": "table_01",
             "center": { "x": 3, "y": 0.75, "z": 2.5 },
             "size": { "width": 1.2, "height": 0.7 },
