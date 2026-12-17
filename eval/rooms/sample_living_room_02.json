@@ -1,0 +1,375 @@
+{
+  "schema_version": "1.0",
+  "room_id": "sample_living_room_02",
+  "units": "meters",
+  "bounds": {
+    "floor_outline": [
+      {
+        "x": 0,
+        "z": 0
+      },
+      {
+        "x": 6,
+        "z": 0
+      },
+      {
+        "x": 6,
+        "z": 3
+      },
+      {
+        "x": 3.5,
+        "z": 3
+      },
+      {
+        "x": 3.5,
+        "z": 5.5
+      },
+      {
+        "x": 0,
+        "z": 5.5
+      }
+    ],
+    "ceiling_height": 2.7
+  },
+  "surfaces": [
+    {
+      "id": "floor_main",
+      "label": "floor",
+      "orientation": "horizontal_up",
+      "center": {
+        "x": 3,
+        "y": 0,
+        "z": 1.5
+      },
+      "size": {
+        "width": 6,
+        "height": 3
+      },
+      "yaw": 0
+    },
+    {
+      "id": "floor_wing",
+      "label": "floor",
+      "orientation": "horizontal_up",
+      "center": {
+        "x": 1.75,
+        "y": 0,
+        "z": 4.25
+      },
+      "size": {
+        "width": 3.5,
+        "height": 2.5
+      },
+      "yaw": 0
+    },
+    {
+      "id": "wall_south",
+      "label": "wall_face",
+      "orientation": "vertical",
+      "center": {
+        "x": 3,
+        "y": 1.35,
+        "z": 0
+      },
+      "size": {
+        "width": 6,
+        "height": 2.7
+      },
+      "yaw": 0
+    },
+    {
+      "id": "wall_east",
+      "label": "wall_face",
+      "orientation": "vertical",
+      "center": {
+        "x": 6,
+        "y": 1.35,
+        "z": 1.5
+      },
+      "size": {
+        "width": 3,
+        "height": 2.7
+      },
+      "yaw": 270
+    },
+    {
+      "id": "wall_north_east",
+      "label": "wall_face",
+      "orientation": "vertical",
+      "center": {
+        "x": 4.75,
+        "y": 1.35,
+        "z": 3
+      },
+      "size": {
+        "width": 2.5,
+        "height": 2.7
+      },
+      "yaw": 180
+    },
+    {
+      "id": "wall_inner_east",
+      "label": "wall_face",
+      "orientation": "vertical",
+      "center": {
+        "x": 3.5,
+        "y": 1.35,
+        "z": 4.25
+      },
+      "size": {
+        "width": 2.5,
+        "height": 2.7
+      },
+      "yaw": 270
+    },
+    {
+      "id": "wall_north",
+      "label": "wall_face",
+      "orientation": "vertical",
+      "center": {
+        "x": 1.75,
+        "y": 1.35,
+        "z": 5.5
+      },
+      "size": {
+        "width": 3.5,
+        "height": 2.7
+      },
+      "yaw": 180
+    },
+    {
+      "id": "wall_west",
+      "label": "wall_face",
+      "orientation": "vertical",
+      "center": {
+        "x": 0,
+        "y": 1.35,
+        "z": 2.75
+      },
+      "size": {
+        "width": 5.5,
+        "height": 2.7
+      },
+      "yaw": 90
+    },
+    {
+      "id": "door_front",
+      "label": "door_frame",
+      "orientation": "vertical",
+      "center": {
+        "x": 6,
+        "y": 1.0,
+        "z": 0.75
+      },
+      "size": {
+        "width": 0.9,
+        "height": 2.0
+      },
+      "yaw": 270,
+      "parent_id": "wall_east"
+    },
+    {
+      "id": "door_hall",
+      "label": "door_frame",
+      "orientation": "vertical",
+      "center": {
+        "x": 0.85,
+        "y": 1.0,
+        "z": 5.5
+      },
+      "size": {
+        "width": 0.9,
+        "height": 2.0
+      },
+      "yaw": 180,
+      "parent_id": "wall_north"
+    },
+    {
+      "id": "window_01",
+      "label": "window_frame",
+      "orientation": "vertical",
+      "center": {
+        "x": 3,
+        "y": 1.5,
+        "z": 0
+      },
+      "size": {
+        "width": 1.4,
+        "height": 1.2
+      },
+      "yaw": 0,
+      "parent_id": "wall_south"
+    },
+    {
+      "id": "wall_art_01",
+      "label": "wall_art",
+      "orientation": "vertical",
+      "center": {
+        "x": 0,
+        "y": 1.5,
+        "z": 3.5
+      },
+      "size": {
+        "width": 1.0,
+        "height": 0.7
+      },
+      "yaw": 90,
+      "parent_id": "wall_west"
+    },
+    {
+      "id": "couch_01_seat",
+      "label": "couch",
+      "orientation": "horizontal_up",
+      "center": {
+        "x": 4.75,
+        "y": 0.45,
+        "z": 1.75
+      },
+      "size": {
+        "width": 2.0,
+        "height": 0.9
+      },
+      "yaw": 0,
+      "parent_id": "couch_01"
+    },
+    {
+      "id": "storage_tv_top",
+      "label": "storage",
+      "orientation": "horizontal_up",
+      "center": {
+        "x": 4.75,
+        "y": 0.5,
+        "z": 2.8
+      },
+      "size": {
+        "width": 1.6,
+        "height": 0.4
+      },
+      "yaw": 180,
+      "parent_id": "storage_tv"
+    }
+  ],
+  "furniture": [
+    {
+      "id": "couch_01",
+      "label": "couch",
+      "center": {
+        "x": 4.75,
+        "y": 0.425,
+        "z": 1.75
+      },
+      "size": {
+        "width": 2.0,
+        "height": 0.85,
+        "depth": 0.9
+      },
+      "yaw": 0
+    },
+    {
+      "id": "storage_tv",
+      "label": "storage",
+      "center": {
+        "x": 4.75,
+        "y": 0.25,
+        "z": 2.8
+      },
+      "size": {
+        "width": 1.6,
+        "height": 0.5,
+        "depth": 0.4
+      },
+      "yaw": 180
+    },
+    {
+      "id": "screen_01",
+      "label": "screen",
+      "center": {
+        "x": 4.75,
+        "y": 1.4,
+        "z": 2.95
+      },
+      "size": {
+        "width": 1.2,
+        "height": 0.7,
+        "depth": 0.08
+      },
+      "yaw": 180
+    },
+    {
+      "id": "armchair_01",
+      "label": "other",
+      "center": {
+        "x": 2.5,
+        "y": 0.4,
+        "z": 4.3
+      },
+      "size": {
+        "width": 0.8,
+        "height": 0.8,
+        "depth": 0.8
+      },
+      "yaw": 30
+    },
+    {
+      "id": "lamp_floor_01",
+      "label": "lamp",
+      "center": {
+        "x": 3.1,
+        "y": 0.8,
+        "z": 5.1
+      },
+      "size": {
+        "width": 0.4,
+        "height": 1.6,
+        "depth": 0.4
+      },
+      "yaw": 0
+    },
+    {
+      "id": "plant_01",
+      "label": "plant",
+      "center": {
+        "x": 3.0,
+        "y": 0.6,
+        "z": 2.6
+      },
+      "size": {
+        "width": 0.5,
+        "height": 1.2,
+        "depth": 0.5
+      },
+      "yaw": 0
+    }
+  ],
+  "walkways": [
+    {
+      "id": "walkway_front_to_hall",
+      "outline": [
+        {
+          "x": 0.4,
+          "z": 0.3
+        },
+        {
+          "x": 6,
+          "z": 0.3
+        },
+        {
+          "x": 6,
+          "z": 1.2
+        },
+        {
+          "x": 1.3,
+          "z": 1.2
+        },
+        {
+          "x": 1.3,
+          "z": 5.5
+        },
+        {
+          "x": 0.4,
+          "z": 5.5
+        }
+      ]
+    }
+  ]
+}
